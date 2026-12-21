@@ -1,27 +1,37 @@
 # Rsync Vision
 
-A lightweight terminal interface for local rsync transfers on Linux. Use a dual-pane browser to select files and directories, preview proposed changes, and start persistent transfers with GNU Screen. Monitor transfer progress and disk activity without a web server.
+A lightweight terminal interface for local rsync transfers on Linux. Select files and directories in a dual-pane browser, preview proposed changes, and start persistent transfers with GNU Screen. Monitor transfer progress and disk activity without a web server.
 
-## Installation
+## Install or update — latest stable
 
-Download the appropriate Linux x86-64 binary and its SHA256 file from GitHub Releases. Verify the checksum in the download directory using sha256sum -c FILE.sha256, replacing FILE with the executable filename.
+On Debian 12 or newer, download the latest Linux x86-64 executable and verify the checksum before installing:
 
-On Debian 12 or newer:
-
-    sudo apt install rsync screen
-    sudo install -m 0755 FILE /usr/local/bin/rsync-vision
+    sudo apt install rsync screen curl
+    workdir=$(mktemp -d)
+    cd "$workdir"
+    curl -fL -o rsync-vision-linux-x86_64 https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64
+    curl -fL -o rsync-vision-linux-x86_64.sha256 https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256
+    sha256sum -c rsync-vision-linux-x86_64.sha256 && sudo install -m 0755 rsync-vision-linux-x86_64 /usr/local/bin/rsync-vision
     rsync-vision --version
     screen -S rsync-vision rsync-vision
 
-Replace FILE with the downloaded executable. Run under the account with the necessary source and destination access. Use root only when required.
+- [Latest stable release](https://github.com/zemerdon/rsync-vision/releases/latest)
+- [Latest Linux x86-64 binary](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64)
+- [SHA256 checksum](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256)
+- [Third-party notices](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-THIRD-PARTY-NOTICES.txt)
 
-## Current candidate (1.1.0-rc1)
+Finish active jobs and close older clients before updating. Run under the account with necessary source and destination access; root only when required.
 
-- Dual-pane local browser, file selection, preview before write, normal merge/copy.
+## Features
+
+- Dual-pane local browser, file selection, mandatory preview before write, normal merge/copy.
 - Persistent detached job queue, progress, pause, resume, cancel and retry.
 - Normal, checksum and size-only comparison modes; opt-in deletion.
 - F4 Disk Activity and separate rsync-vision --disk-activity mode, with optional ZFS pool metrics.
+- Directory-pair profiles.
 
-There is no remote endpoint browsing yet. Preflight totals are estimates, not a proof of data integrity. Size-only comparison can skip same-size changed contents. The candidate has passed automated Debian 12 and packaged worker tests; real ZFS pool acceptance is pending.
+Local and mounted paths only; remote endpoints are not yet supported. Preflight totals are estimates, not proof of data integrity. Size-only comparison can skip same-size changed contents. Automated Debian 12 and packaged worker tests passed; real ZFS pool acceptance remains pending. Test with disposable data before relying on it for important backups.
 
-**Pre-release:** test with disposable data before relying on it for important backups.
+## Release policy
+
+This public repository has one stable branch and distributes approved stable binaries only. Development source, branches and build candidates are maintained separately. Version-specific releases remain available in the Releases list; the earlier 1.1.0-rc1 pre-release is retained as historical testing material.
