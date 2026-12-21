@@ -20,12 +20,15 @@ On Debian 12 or newer, download the latest Linux x86-64 executable and verify th
 - [SHA256 checksum](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256)
 - [Third-party notices](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-THIRD-PARTY-NOTICES.txt)
 
-Finish active jobs and close older clients before updating. Run under the account with necessary source and destination access; root only when required.
+Finish active jobs and close older clients before updating. Run under the account with necessary source and destination access; use sudo rsync-vision for full-fidelity protected system/ZFS backups when root is required. The interface displays the effective UID. Root runs and standard-user runs maintain separate histories.
 
 ## Features
 
 - Dual-pane local browser, file selection, mandatory preview before write, normal merge/copy.
 - Persistent detached job queue, progress, pause, resume, cancel and retry.
+- Persistent transfer completion and history summaries, native rsync statistics and paged full transfer logs; explicit failure/diagnostic details.
+- High-contrast ASCII checkboxes, F1 option help, root/UID indicator and permission warnings.
+- Preview/approval/queue/launch mount and selected-entry identity safety checks (not atomic filesystem snapshots).
 - Normal, checksum and size-only comparison modes; opt-in deletion.
 - F4 Disk Activity and separate rsync-vision --disk-activity mode, with optional ZFS pool metrics.
 - Directory-pair profiles.
