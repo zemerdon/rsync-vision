@@ -33,8 +33,9 @@ Finish active jobs and close older clients before updating. Since v1.1.2, normal
 - Normal, checksum and size-only comparison modes; opt-in deletion.
 - F4 text-only numeric Disk Activity and separate sudo rsync-vision --disk-activity mode, with optional ZFS pool metrics.
 - Directory-pair profiles.
+- F7 Schedules: native systemd calendar and completion-relative interval timers, live read-only preflight, cancellation, shared transfer history and manual run-now. Unattended schedules require persistent local filesystem identity (ZFS GUID or block filesystem UUID); network and ephemeral mounts are refused. Calendar uses server timezone or explicit systemd timezone. Optional deletion is restricted to selected child directories; top-level destination-only entries are preserved.
 
-Local and mounted paths only; remote endpoints are not yet supported. Preflight totals are estimates, not proof of data integrity. Size-only comparison can skip same-size changed contents. Automated Debian 12 and packaged worker tests passed; real ZFS pool acceptance remains pending. Test with disposable data before relying on it for important backups.
+Local and mounted paths only; remote endpoints are not yet supported. Preflight totals are estimates, not proof of data integrity. Size-only comparison can skip same-size changed contents. Automated Debian 12 and 13 packaged tests and isolated real systemd lifecycle passed; real ZFS pool acceptance remains pending. Test with disposable data before relying on it for important backups.
 
 ## Release policy
 
