@@ -20,20 +20,20 @@ On Debian 12 or newer, download the latest Linux x86-64 executable and verify th
 - [SHA256 checksum](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256)
 - [Third-party notices](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-THIRD-PARTY-NOTICES.txt)
 
-Finish active jobs and close older clients before updating. Since v1.1.2, normal operation requires root: sudo rsync-vision. Help and version do not require root. Older standard-user histories are not migrated automatically. The Update button (F11) checks official GitHub stable releases and installs only after confirmation, checksum/version verification and when all other sessions and transfers are closed. Standard installation at /usr/local/bin/rsync-vision required; exit and relaunch after installation. Upgrade to 1.1.2 manually once using the commands above.
+Finish active jobs and close older clients before updating. Since v1.1.2, normal operation requires root: sudo rsync-vision. Help and version do not require root. Older standard-user histories are not migrated automatically. The Update button (F9) checks official GitHub stable releases and installs only after confirmation, checksum/version verification and when all other sessions and transfers are closed. Standard installation at /usr/local/bin/rsync-vision required; exit and relaunch after installation. Upgrade to 1.1.2 manually once using the commands above.
 
 ## Features
 
 - Dual-pane local browser, file selection, mandatory read-only preview before write, normal merge/copy.
-- F2 Activity: unified preflight and transfer monitor, scrollable depth-one checked/copied/planned folder counts; F6/Files toggles recent native file events. Copy runs a read-only preflight and requires confirmation.
+- F1 Activity: unified preflight and transfer monitor, scrollable depth-one checked/copied/planned folder counts; F/Files toggles recent native file events. Copy runs a read-only preflight and requires confirmation.
 - Persistent detached job queue, progress, pause, resume, cancel and retry.
 - Persistent transfer completion and history summaries, native rsync statistics and paged full transfer logs; explicit failure/diagnostic details.
-- High-contrast ASCII checkboxes, neutral shortcut footers, F1 option help, root/UID indicator and permission warnings.
+- High-contrast ASCII checkboxes, uniform single-line form outlines, teal shortcuts with white descriptions, F8 option help, root/UID indicator and permission warnings.
 - Preview/approval/queue/launch mount and selected-entry identity safety checks (not atomic filesystem snapshots).
 - Normal, checksum and size-only comparison modes; opt-in deletion.
-- F4 text-only numeric Disk Activity and separate sudo rsync-vision --disk-activity mode, with optional ZFS pool metrics.
-- Directory-pair profiles.
-- F7 Schedules: native systemd calendar and completion-relative interval timers, live read-only preflight, cancellation, shared transfer history and manual run-now. Unattended schedules require persistent local filesystem identity (ZFS GUID or block filesystem UUID); network and ephemeral mounts are refused. Calendar uses server timezone or explicit systemd timezone. Optional deletion is restricted to selected child directories; top-level destination-only entries are preserved.
+- F3 text-only numeric Disk Activity and separate sudo rsync-vision --disk-activity mode, with optional ZFS pool metrics.
+- F6 directory-pair profiles; F4 copy, F5 refresh, F7 history, F10 exit. Space selects in the browser; context controls appear above the permanent function-key row, separated by a blank line when terminal height permits.
+- F2 Schedules: native systemd calendar and completion-relative interval timers, live read-only preflight, cancellation, shared transfer history and manual run-now. Unattended schedules require persistent local filesystem identity (ZFS GUID or block filesystem UUID); network and ephemeral mounts are refused. Calendar uses server timezone or explicit systemd timezone. Optional deletion is restricted to selected child directories; top-level destination-only entries are preserved.
 
 Local and mounted paths only; remote endpoints are not yet supported. Preflight totals are estimates, not proof of data integrity. Size-only comparison can skip same-size changed contents. Automated Debian 12 and 13 packaged tests and isolated real systemd lifecycle passed; real ZFS pool acceptance remains pending. Test with disposable data before relying on it for important backups.
 
