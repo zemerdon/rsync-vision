@@ -28,7 +28,7 @@ Finish active jobs and close older clients before updating. Since v1.1.2, normal
 - F2 Activity: unified preflight and transfer monitor, scrollable depth-one checked/copied/planned folder counts; F6/Files toggles recent native file events. Copy runs a read-only preflight and requires confirmation.
 - Persistent detached job queue, progress, pause, resume, cancel and retry.
 - Persistent transfer completion and history summaries, native rsync statistics and paged full transfer logs; explicit failure/diagnostic details.
-- High-contrast ASCII checkboxes, F1 option help, root/UID indicator and permission warnings.
+- High-contrast ASCII checkboxes, neutral shortcut footers, F1 option help, root/UID indicator and permission warnings.
 - Preview/approval/queue/launch mount and selected-entry identity safety checks (not atomic filesystem snapshots).
 - Normal, checksum and size-only comparison modes; opt-in deletion.
 - F4 text-only numeric Disk Activity and separate sudo rsync-vision --disk-activity mode, with optional ZFS pool metrics.
