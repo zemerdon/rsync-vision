@@ -6,21 +6,21 @@ A lightweight terminal interface for local rsync transfers on Linux. Select file
 
 On Debian 12 or newer, download the latest Linux x86-64 executable and verify the checksum before installing:
 
-    sudo apt install rsync screen curl
+    sudo apt install rsync screen curl ca-certificates
     workdir=$(mktemp -d)
     cd "$workdir"
     curl -fL -o rsync-vision-linux-x86_64 https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64
     curl -fL -o rsync-vision-linux-x86_64.sha256 https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256
     sha256sum -c rsync-vision-linux-x86_64.sha256 && sudo install -m 0755 rsync-vision-linux-x86_64 /usr/local/bin/rsync-vision
     rsync-vision --version
-    screen -S rsync-vision rsync-vision
+    sudo screen -S rsync-vision rsync-vision
 
 - [Latest stable release](https://github.com/zemerdon/rsync-vision/releases/latest)
 - [Latest Linux x86-64 binary](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64)
 - [SHA256 checksum](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256)
 - [Third-party notices](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-THIRD-PARTY-NOTICES.txt)
 
-Finish active jobs and close older clients before updating. Run under the account with necessary source and destination access; use sudo rsync-vision for full-fidelity protected system/ZFS backups when root is required. The interface displays the effective UID. Root runs and standard-user runs maintain separate histories.
+Finish active jobs and close older clients before updating. Since v1.1.2, normal operation requires root: sudo rsync-vision. Help and version do not require root. Older standard-user histories are not migrated automatically. The Update button (F11) checks official GitHub stable releases and installs only after confirmation, checksum/version verification and when all other sessions and transfers are closed. Standard installation at /usr/local/bin/rsync-vision required; exit and relaunch after installation. Upgrade to 1.1.2 manually once using the commands above.
 
 ## Features
 
@@ -30,7 +30,7 @@ Finish active jobs and close older clients before updating. Run under the accoun
 - High-contrast ASCII checkboxes, F1 option help, root/UID indicator and permission warnings.
 - Preview/approval/queue/launch mount and selected-entry identity safety checks (not atomic filesystem snapshots).
 - Normal, checksum and size-only comparison modes; opt-in deletion.
-- F4 Disk Activity and separate rsync-vision --disk-activity mode, with optional ZFS pool metrics.
+- F4 Disk Activity and separate sudo rsync-vision --disk-activity mode, with optional ZFS pool metrics.
 - Directory-pair profiles.
 
 Local and mounted paths only; remote endpoints are not yet supported. Preflight totals are estimates, not proof of data integrity. Size-only comparison can skip same-size changed contents. Automated Debian 12 and packaged worker tests passed; real ZFS pool acceptance remains pending. Test with disposable data before relying on it for important backups.
