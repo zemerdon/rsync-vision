@@ -13,7 +13,7 @@ On Debian 12 or newer, download the latest Linux x86-64 executable and verify th
     curl -fL -o rsync-vision-linux-x86_64.sha256 https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64.sha256
     sha256sum -c rsync-vision-linux-x86_64.sha256 && sudo install -m 0755 rsync-vision-linux-x86_64 /usr/local/bin/rsync-vision
     rsync-vision --version
-    sudo screen -S rsync-vision-UI rsync-vision
+    sudo screen rsync-vision
 
 - [Latest stable release](https://github.com/zemerdon/rsync-vision/releases/latest)
 - [Latest Linux x86-64 binary](https://github.com/zemerdon/rsync-vision/releases/latest/download/rsync-vision-linux-x86_64)
@@ -25,7 +25,7 @@ Finish active jobs and close older clients before updating. Since v1.1.2, normal
 ## Features
 
 - Dual-pane local browser, file selection, mandatory read-only preview before write, normal merge/copy.
-- F1 Activity: unified preflight and transfer monitor, timestamped scrollable file reports, expandable folder totals, overall/current-file progress bars, elapsed time, average throughput and estimated local finish. F toggles files/folders, G cycles file filters, H toggles hierarchy; +/- changes ordering. View preferences persist. Copy runs a read-only preflight and requires confirmation.
+- F1 Activity: unified preflight and transfer monitor, timestamped scrollable file reports, expandable folder totals, overall/current-file progress bars, elapsed time, average throughput, estimated local finish, estimated data remaining and seconds since the last reported forward progress. Only current jobs appear in Activity; finished jobs remain in History. F toggles files/folders, G cycles file filters, H toggles hierarchy; +/- changes ordering. View preferences persist. Copy runs a read-only preflight and requires confirmation.
 - Persistent detached job queue, progress, pause, resume, cancel and retry.
 - Persistent transfer completion and history summaries, native rsync statistics and paged full transfer logs; explicit failure/diagnostic details.
 - High-contrast ASCII checkboxes, uniform single-line form outlines, teal shortcuts with white descriptions, F8 option help, root/UID indicator and permission warnings.
@@ -42,6 +42,6 @@ Local and mounted paths only; remote endpoints are not yet supported. Preflight 
 This public repository has one stable branch and distributes approved stable binaries only. Development source, branches and build candidates are maintained separately. Version-specific releases remain available in the Releases list; the earlier 1.1.0-rc1 pre-release is retained as historical testing material.
 
 ### GNU Screen sessions
-Use sudo screen -ls to distinguish the recommended rsync-vision-UI interface from rsync-vision-XFER-<source>-<job-id> workers. Multiple selections use multi-N; labels are bounded and sanitised. The full job ID prevents ambiguity. For long Screen socket directories the name falls back to rv-XFER-<short-label>-<job-id>, or rv-<job-id>; excessive socket path lengths are refused before launch. Activity shows the worker name. Ctrl+A then D detaches safely; terminating a worker can interrupt a transfer. Cancel via F1 Activity instead. Existing rv-<job-id> workers remain supported.
+Launch with sudo screen rsync-vision or sudo screen rsync-vision --disk-activity. From 1.2.5, an unnamed GNU Screen session owned by the current user is automatically named rsync-vision-UI or rsync-vision-DISKS; concurrent same-role sessions receive a PID suffix. Explicit Screen names are preserved; direct terminal launches do not start Screen, and older running sessions are not renamed. Naming is best effort if Screen is unavailable or socket access is refused. Use sudo screen -ls to distinguish UI/monitor sessions from rsync-vision-XFER-<source>-<job-id> workers. Multiple selections use multi-N; labels are bounded and sanitised. The full job ID prevents ambiguity. For long Screen socket directories the name falls back to rv-XFER-<short-label>-<job-id>, or rv-<job-id>; excessive socket path lengths are refused before launch. Activity shows the worker name. Ctrl+A then D detaches safely; terminating a worker can interrupt a transfer. Cancel via F1 Activity instead. Existing rv-<job-id> workers remain supported.
 
 Activity navigation hints appear in the bottom footer, with teal keys and white descriptions. Focus the log with L before scrolling.
