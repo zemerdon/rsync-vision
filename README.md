@@ -25,10 +25,10 @@ Finish active jobs and close older clients before updating. Since v1.1.2, normal
 ## Features
 
 - Dual-pane local browser, file selection, mandatory read-only preview before write, normal merge/copy.
-- F1 Activity: unified preflight and transfer monitor, timestamped scrollable file reports, expandable folder totals, overall/current-file progress bars, elapsed time, average throughput, estimated local finish, estimated data remaining and seconds since the last reported forward progress. Only current jobs appear in Activity; finished jobs remain in History. F toggles files/folders, G cycles file filters, H toggles hierarchy; +/- changes ordering. View preferences persist. Copy runs a read-only preflight and requires confirmation.
+- F1 Activity: unified preflight and transfer monitor, timestamped scrollable file reports, expandable folder totals, overall/current-file progress bars, elapsed time, average throughput, estimated remaining time (ETA) on the Overall estimate line, estimated data remaining and seconds since the last reported forward progress. Only current jobs appear in Activity; finished jobs remain in History. F toggles files/folders, G cycles file filters, H toggles hierarchy; +/- changes ordering. View preferences persist. Copy runs a read-only preflight and requires confirmation.
 - Persistent detached job queue, progress, pause, resume, cancel and retry.
 - Persistent transfer completion and history summaries, native rsync statistics and paged full transfer logs; explicit failure/diagnostic details.
-- High-contrast ASCII checkboxes, uniform single-line form outlines, teal shortcuts with white descriptions, F8 option help, root/UID indicator and permission warnings.
+- Full-width browser cursor and persistent picked-row highlights, arrow navigation between buttons, high-contrast ASCII checkboxes, uniform single-line form outlines, teal shortcuts with white descriptions, F8 option help, root/UID indicator and permission warnings.
 - Preview/approval/queue/launch mount and selected-entry identity safety checks (not atomic filesystem snapshots).
 - Normal, checksum and size-only comparison modes; opt-in deletion.
 - F3 text-only numeric Disk Activity and separate sudo rsync-vision --disk-activity mode, with optional ZFS pool metrics.
